@@ -85,7 +85,7 @@ export default function ResumePopup({ isOpen, onClose }) {
             exit={{ opacity: 0, y: 20, scale: 0.97 }}
             transition={{ duration: 0.45, ease: EASE }}
             onClick={(e) => e.stopPropagation()}
-            className="relative w-full max-w-md rounded-[28px] border border-white/10 bg-mono-surface p-6 shadow-[0_24px_80px_rgba(0,0,0,0.6)] sm:p-8"
+            className="relative w-full max-w-md rounded-3xl border border-white/10 bg-mono-surface p-6 shadow-soft-lg sm:p-8"
           >
             <button
               type="button"

@@ -80,7 +80,7 @@ export default function Hero() {
     >
       <div className="relative mx-auto w-full max-w-5xl text-center">
         <motion.div {...fadeUp(0.1)} className="mb-8 flex justify-center">
-          <span className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] px-4 py-1.5 text-sm text-mono-secondary backdrop-blur">
+          <span className="inline-flex items-center gap-2 text-sm text-mono-secondary">
             <span className="relative flex h-2 w-2">
               <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-60 motion-reduce:hidden" />
               <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-400" />
@@ -95,12 +95,12 @@ export default function Hero() {
           onPointerLeave={hideSpotlight}
           className="relative mx-auto inline-block cursor-default"
         >
-          <h1 className="hero-outline text-[clamp(2rem,8vw,5.5rem)] font-bold leading-[0.95] tracking-[-0.04em]">
+          <h1 className="hero-outline text-[clamp(2rem,8vw,5.5rem)] font-medium leading-[0.95] tracking-[-0.04em]">
             <TitleLines lines={lines} />
           </h1>
           <div
             aria-hidden="true"
-            className="hero-spotlight pointer-events-none absolute inset-0 hidden text-[clamp(2rem,8vw,5.5rem)] font-bold leading-[0.95] tracking-[-0.04em] md:block"
+            className="hero-spotlight pointer-events-none absolute inset-0 hidden text-[clamp(2rem,8vw,5.5rem)] font-medium leading-[0.95] tracking-[-0.04em] md:block"
           >
             <TitleLines lines={lines} />
           </div>

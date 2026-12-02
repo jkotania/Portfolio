@@ -58,7 +58,7 @@ export default function Footer() {
           whileInView={{ y: "18%", opacity: 1 }}
           viewport={{ once: true, amount: 0.3 }}
           transition={{ duration: 1.2, ease: EASE }}
-          className="select-none whitespace-nowrap bg-gradient-to-b from-white/[0.14] to-transparent bg-clip-text pt-10 text-center text-[17vw] font-bold leading-none tracking-[-0.06em] text-transparent lg:text-[200px]"
+          className="select-none whitespace-nowrap pt-10 text-center text-[17vw] font-medium leading-none tracking-[-0.06em] text-white/[0.08] lg:text-[200px]"
         >
           Jan Kotania
         </motion.p>

@@ -62,7 +62,7 @@ export default function Navbar() {
     <>
       <motion.div
         style={{ scaleX: progress }}
-        className="fixed inset-x-0 top-0 z-[60] h-[2px] origin-left bg-mono-primary"
+        className="fixed inset-x-0 top-0 z-[60] h-[2px] origin-left bg-[var(--accent,#E2E2E2)] transition-colors duration-700"
       />
 
       <motion.header
@@ -72,7 +72,7 @@ export default function Navbar() {
         onFocusCapture={() => setIsHidden(false)}
         className="fixed inset-x-0 top-4 z-50 flex justify-center px-4"
       >
-        <nav className="flex w-full max-w-4xl items-center justify-between rounded-full border border-white/10 bg-[#0a0a0a]/70 py-2 pl-5 pr-2 shadow-[0_8px_32px_rgba(0,0,0,0.4)] backdrop-blur-xl">
+        <nav className="flex w-full max-w-4xl items-center justify-between rounded-full border border-white/10 bg-[#0a0a0a]/70 py-2 pl-5 pr-2 shadow-soft backdrop-blur-xl">
           <Link
             href="/"
             className="flex items-center gap-2 text-mono-primary"

@@ -1,7 +1,7 @@
 // Project names in their own brand colours.
 export default function ProjectTitle({ title }) {
   const silver =
-    "bg-clip-text text-transparent bg-gradient-to-r from-[#8e8e8e] via-[#f0f0f0] to-[#8e8e8e]";
+    "text-mono-primary";
   const colorMapping = {
     LogiX: <span className={silver}>LogiX</span>,
     Portfolio: <span className={silver}>Portfolio</span>,

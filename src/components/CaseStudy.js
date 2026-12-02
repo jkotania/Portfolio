@@ -50,12 +50,6 @@ export default function CaseStudy({ slug }) {
 
   return (
     <article className="relative px-4 pb-24 pt-32 sm:px-6 md:pt-40">
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute left-1/2 top-0 h-[500px] w-[800px] -translate-x-1/2 rounded-full opacity-20 blur-[140px]"
-        style={{ background: project.color }}
-      />
-
       <div className="relative mx-auto max-w-6xl">
         <motion.div {...fadeUp(0)}>
           <Link
@@ -84,7 +78,7 @@ export default function CaseStudy({ slug }) {
 
         <h1
           translate="no"
-          className="mt-5 overflow-hidden pb-2 text-6xl font-bold tracking-[-0.04em] sm:text-7xl md:text-8xl lg:text-9xl"
+          className="mt-5 overflow-hidden pb-2 text-6xl font-medium tracking-[-0.04em] sm:text-7xl md:text-8xl lg:text-9xl"
         >
           <motion.span
             className="block"
@@ -153,7 +147,7 @@ export default function CaseStudy({ slug }) {
           initial={{ opacity: 0, y: 60 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 1, ease: EASE, delay: 0.6 }}
-          className="relative mt-12 overflow-hidden rounded-[28px] border border-white/10 bg-black md:mt-16"
+          className="relative mt-12 overflow-hidden rounded-3xl border border-white/10 bg-black md:mt-16"
         >
           <motion.div style={{ scale: imageScale }}>
             <Image
@@ -206,7 +200,7 @@ export default function CaseStudy({ slug }) {
         </div>
 
         <FadeIn className="mt-8 grid gap-6 border-t border-white/[0.08] pt-14 md:grid-cols-2">
-          <div className="flex flex-col justify-between gap-6 rounded-[28px] border border-white/10 bg-mono-surface p-8">
+          <div className="flex flex-col justify-between gap-6 rounded-3xl border border-white/10 bg-mono-surface p-8">
             <p className="text-2xl font-semibold tracking-tight md:text-3xl">
               {t.caseStudy.cta}
             </p>
@@ -224,7 +218,7 @@ export default function CaseStudy({ slug }) {
 
           <Link
             href={`/projekty/${next.slug}`}
-            className="group relative flex min-h-[220px] flex-col justify-end overflow-hidden rounded-[28px] border border-white/10 p-8"
+            className="group relative flex min-h-[220px] flex-col justify-end overflow-hidden rounded-3xl border border-white/10 p-8"
           >
             <Image
               src={next.image.src}

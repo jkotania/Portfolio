@@ -206,7 +206,7 @@ export default function Contact() {
           <FadeIn delay={0.15}>
             <form
               onSubmit={handleSubmit}
-              className="space-y-4 rounded-[28px] border border-white/10 bg-mono-surface p-5 sm:p-8"
+              className="space-y-4 rounded-3xl border border-white/10 bg-mono-surface p-5 sm:p-8"
             >
               <div>
                 <label htmlFor="contact-name" className="mb-2 block text-sm text-mono-secondary">

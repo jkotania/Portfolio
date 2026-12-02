@@ -89,16 +89,8 @@ export default function Skills() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.3 }}
               transition={{ duration: 0.8, ease: EASE, delay: groupIndex * 0.1 }}
-              className={`group/card relative overflow-hidden rounded-[28px] border border-white/10 bg-mono-surface p-6 md:p-8 ${group.span}`}
+              className={`group/card relative overflow-hidden rounded-3xl border border-white/10 bg-mono-surface p-6 md:p-8 ${group.span}`}
             >
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-500 group-hover/card:opacity-100"
-                style={{
-                  background:
-                    "radial-gradient(400px circle at var(--x) var(--y), rgba(255,255,255,0.07), transparent 60%)",
-                }}
-              />
               <h3 className="relative text-lg font-medium text-mono-primary">
                 {t.skills.groups[group.key]}
               </h3>

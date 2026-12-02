@@ -92,7 +92,7 @@ export const translations = {
       title: "Kontakt",
       headline: "Masz pomysł? Porozmawiajmy.",
       copyEmail: "Kopiuj adres email",
-      copied: "Skopiowano!",
+      copied: "Skopiowano",
       subtitle:
         "Napisz do mnie, jeśli szukasz programisty, masz pytanie lub po prostu chcesz nawiązać kontakt.",
       email: {
@@ -108,7 +108,7 @@ export const translations = {
         message: "Twoja wiadomość",
         send: "Wyślij wiadomość",
         sending: "Wysyłanie…",
-        success: "Wiadomość została wysłana!",
+        success: "Wiadomość została wysłana",
         error: "Nie udało się wysłać wiadomości. Spróbuj ponownie.",
         cooldown: (minutes) =>
           `Poczekaj ${minutes} ${
@@ -214,7 +214,7 @@ export const translations = {
       title: "Contact",
       headline: "Have an idea? Let's talk.",
       copyEmail: "Copy email address",
-      copied: "Copied!",
+      copied: "Copied",
       subtitle:
         "Feel free to reach out if you're looking for a developer, have a question, or just want to connect.",
       email: {
@@ -230,7 +230,7 @@ export const translations = {
         message: "Your Message",
         send: "Send Message",
         sending: "Sending…",
-        success: "Message sent successfully!",
+        success: "Message sent successfully",
         error: "Failed to send message. Please try again.",
         cooldown: (minutes) =>
           `Please wait ${minutes} minute${

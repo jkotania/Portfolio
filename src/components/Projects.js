@@ -6,6 +6,7 @@ import {
   AnimatePresence,
   motion,
   useMotionValue,
+  useMotionValueEvent,
   useScroll,
   useSpring,
   useTransform,
@@ -61,7 +62,7 @@ function ProjectMedia({ project, href, cursorLabel }) {
           event.pointerType === "mouse" && setIsHovering(true)
         }
         onPointerLeave={() => setIsHovering(false)}
-        className="relative h-64 overflow-hidden rounded-2xl bg-black sm:h-80 md:h-full md:cursor-none"
+        className="relative h-64 overflow-hidden rounded-xl bg-black sm:h-80 md:h-full md:cursor-none"
       >
         <motion.div style={{ scale: imageScale }} className="absolute inset-0">
           <Image
@@ -104,21 +105,18 @@ function ProjectCard({ project, index, total, progress, isDesktop, t, lang }) {
       style={{
         scale: isDesktop ? scale : 1,
         top: isDesktop ? `calc(6rem + ${index * 20}px)` : undefined,
+        // Each card carries a quiet tint of its own brand colour.
+        backgroundColor: `color-mix(in srgb, ${project.color} 9%, #121212)`,
+        borderColor: `color-mix(in srgb, ${project.color} 28%, transparent)`,
       }}
       initial={{ opacity: 0, y: 40 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.2 }}
       transition={{ duration: 0.8, ease: EASE }}
-      className="group/card relative mb-6 w-full origin-top overflow-hidden rounded-[28px] border border-white/10 bg-mono-surface p-3 shadow-[0_-24px_60px_-12px_rgba(0,0,0,0.85)] md:sticky md:mb-8 md:min-h-[480px]"
+      className="group/card relative mb-6 w-full origin-top overflow-hidden rounded-3xl border p-3 shadow-soft-up md:sticky md:mb-8 md:min-h-[580px]"
     >
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -left-24 -top-24 h-72 w-72 rounded-full opacity-25 blur-[100px]"
-        style={{ background: project.color }}
-      />
-
-      <div className="relative grid gap-6 md:min-h-[456px] md:grid-cols-[minmax(0,1.1fr)_minmax(0,1.3fr)]">
-        <div className="flex flex-col justify-between p-4 md:p-7">
+      <div className="relative grid gap-6 md:min-h-[556px] md:grid-cols-[minmax(0,1.1fr)_minmax(0,1.3fr)]">
+        <div className="flex flex-col justify-between p-4 md:p-10">
           <div>
             <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
               <span className="inline-block rounded-full border border-white/10 bg-white/[0.04] px-3 py-1 text-sm text-mono-secondary">
@@ -134,7 +132,7 @@ function ProjectCard({ project, index, total, progress, isDesktop, t, lang }) {
             </div>
             <h3
               translate="no"
-              className="mt-4 text-3xl font-semibold tracking-tight sm:text-4xl lg:text-5xl"
+              className="mt-4 text-3xl font-semibold tracking-tight sm:text-4xl lg:text-6xl"
             >
               <Link href={href}>
                 <ProjectTitle title={project.title} />
@@ -232,9 +230,18 @@ export default function Projects() {
     offset: ["start start", "end end"],
   });
 
+  // The page accent (scroll bar in the navbar) follows the project currently on top of the stack.
+  useMotionValueEvent(scrollYProgress, "change", (value) => {
+    const root = document.documentElement;
+    if (value <= 0 || value >= 1) return root.style.removeProperty("--accent");
+    const active = Math.min(projects.length - 1, Math.floor(value * projects.length));
+    root.style.setProperty("--accent", projects[active].color);
+  });
+  useEffect(() => () => document.documentElement.style.removeProperty("--accent"), []);
+
   return (
     <section id="projects" className="px-4 py-24 sm:px-6 md:py-32">
-      <div className="mx-auto max-w-6xl">
+      <div className="mx-auto max-w-7xl">
         <SectionHeading title={t.projects.title} subtitle={t.projects.subtitle} />
 
         <div ref={containerRef} className="relative">
